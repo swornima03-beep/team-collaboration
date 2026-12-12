@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Douceur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">Douceur</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#featured">Shop</a>
+      <a href="#about">About</a>
+      <a href="#">Cart</a>
+      <a class="btn" href="login.html" data-login>Log in</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Dress for the season.</h1>
+        <p>Choose a season and Douceur changes its colors to match.<br>Then browse clothes, accessories and home wear.</p>
+        <a class="btn" href="#featured" data-requires-login>Shop Now</a>
+      </div>
+      <div class="hero-photo">
+        <img src="Images/dressofsea.jpg" alt="Dress for the season">
+      </div>
+    </section>
+
+    <section class="seasons" aria-label="Choose a season">
+      <button class="season-card summer" data-season="summer">
+        <span class="season-name">Summer</span>
+        <span class="season-desc">Light, bright and breezy.</span>
+        <span class="dots"><i></i><i></i></span>
+      </button>
+      <button class="season-card winter" data-season="winter">
+        <span class="season-name">Winter</span>
+        <span class="season-desc">Warm layers for cold days.</span>
+        <span class="dots"><i></i><i></i></span>
+      </button>
+      <button class="season-card springautumn" data-season="springautumn">
+        <span class="season-name">Spring / Autumn</span>
+        <span class="season-desc">Soft, earthy everyday pieces.</span>
+        <span class="dots"><i></i><i></i></span>
+      </button>
+    </section>
+
+    <section class="featured" id="featured">
+      <h2>Featured products</h2>
+      <div class="products">
+        <article class="product">
+          <div class="product-photo"><img src="Images/linenbuttonshirt.jpg" alt="Linen Button Shirt"></div>
+          <h3>Linen Button Shirt</h3>
+          <p>Rs. 3,900</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo"><img src="Images/woolknitsweater.jpg" alt="Wool Knit Sweater"></div>
+          <h3>Wool Knit Sweater</h3>
+          <p>Rs. 6,300</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo"><img src="Images/beigecardigan.jpg" alt="Beige Cardigan"></div>
+          <h3>Beige Cardigan</h3>
+          <p>Rs. 5,300</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo"><img src="Images/totebag.jpg" alt="Canvas Tote Bag"></div>
+          <h3>Canvas Tote Bag</h3>
+          <p>Rs. 2,200</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+      </div>
+    </section>
+    <section class="about" id="about">
+      <h2>About Douceur</h2>
+      <div class="about-text">
+        <p>Douceur is a French word that means softness or gentleness. We chose it because we want shopping to feel calm and easy, never rushed or crowded.</p>
+        <p>Most clothing websites show everything at once, so you end up scrolling and filtering for a long time just to find something that suits the weather. We wanted to fix that. At Douceur you start with the season: summer, winter, or spring and autumn. The whole website then changes its colors to match, with warm tones for summer, cool tones for winter, and soft earthy tones for spring and autumn.</p>
+        <p>After you choose a season, you pick what you are looking for: clothes, accessories or home wear. Every product has its own card with a picture, a name and a price. You can browse as much as you like, and you only need to log in when you are ready to buy.</p>
+        <p>Douceur is a first-semester project made by our group using HTML, CSS and JavaScript. We kept it small and simple on purpose, so that anyone can use it, even on their very first visit.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-info">
+        <h2>Contact us</h2>
+        <p>Questions about an order or a product? Send us a message and we will reply within two days.</p>
+        <p class="details">hello@douceur.example<br>Kathmandu, Nepal</p>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <label for="name">Name</label>
+        <input id="name" type="text" required>
+        <label for="email">Email</label>
+        <input id="email" type="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" required></textarea>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-note" id="form-note" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Douceur · softness, by season</span>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#featured">Shop</a>
+      <a href="#about">About</a>
+      <a href="#">Cart</a>
+      <a href="login.html" data-login>Log in</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
