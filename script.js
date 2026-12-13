@@ -3,7 +3,7 @@
 const saved = localStorage.getItem("season");
 if (document.body.dataset.season) {
   localStorage.setItem("season", document.body.dataset.season);
-} else if (saved) {
+} else if (saved && !document.getElementById("about")) {
   document.body.dataset.season = saved;
 }
 
