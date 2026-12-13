@@ -48,14 +48,8 @@ Object.values(seasonPages).forEach((season) => {
   });
 });
 
-// ---------- Cart helpers ----------
-const MAX_ITEMS = 10;
-const getCart = () => {
-  try { return JSON.parse(localStorage.getItem("cart")) || []; } catch (e) { return []; }
-};
-const saveCart = (cart) => localStorage.setItem("cart", JSON.stringify(cart));
+/// ---------- Cart helpers ----------
 const countItems = (cart) => cart.reduce((total, item) => total + item.qty, 0);
-const money = (amount) => "Rs. " + amount.toLocaleString("en-US");
 const labelFor = (name) => {
   const product = catalog.find((p) => p.price && p.name === name);
   return product ? product.label : "Featured";
