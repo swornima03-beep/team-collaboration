@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Douceur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body class="cart-page">
+  <header>
+    <a href="index.html" class="logo">Douceur</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html" class="login-btn">Log in</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="checkout-view">
+      <p class="breadcrumb" style="margin-top:40px"><a href="cart.html" style="text-decoration:underline">Cart</a> / Checkout</p>
+      <h1 class="cart-title checkout-title">Checkout</h1>
+
+      <div class="cart-layout">
+        <form id="checkout-form" class="checkout-form">
+          <div class="panel">
+            <h2>Delivery details</h2>
+            <div class="field-row">
+              <label>Full name <input type="text" id="name" required></label>
+              <label>Phone number <input type="tel" id="phone" required pattern="[0-9+ ]{7,15}" title="Enter a valid phone number"></label>
+            </div>
+            <label>Email <input type="email" id="email" required></label>
+            <label>Address <input type="text" id="address" required></label>
+            <label>City <input type="text" id="city" required></label>
+          </div>
+
+          <div class="panel">
+            <h2>Payment method</h2>
+            <label class="radio"><input type="radio" name="pay" value="Cash on delivery" checked> Cash on delivery</label>
+            <label class="radio"><input type="radio" name="pay" value="eSewa"> eSewa</label>
+            <label class="radio"><input type="radio" name="pay" value="Khalti"> Khalti</label>
+          </div>
+
+          <button type="submit" class="checkout-btn">Place order</button>
+        </form>
+
+        <aside class="order-summary">
+          <h2>Your order</h2>
+          <div id="summary-items"></div>
+          <div class="sum-line"><span>Subtotal</span><span id="c-subtotal">Rs. 0</span></div>
+          <div class="sum-line"><span>Delivery</span><span id="c-delivery">Rs. 0</span></div>
+          <div class="sum-line total"><span>Total</span><span id="c-total">Rs. 0</span></div>
+          <a href="cart.html" class="continue">Back to cart</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="done-view" class="done" hidden>
+      <div class="done-card">
+      <h1>Thank you for your order</h1>
+      <p id="done-text"></p>
+      <p>Order number: <strong id="order-no"></strong></p>
+      <a href="shop.html" class="checkout-btn done-btn">Continue shopping</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Douceur · softness, by season</span>
+    <span>Home · Shop · About · Cart · Log in</span>
+  </footer>
+
+  <script src="cart-helper.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

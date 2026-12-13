@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring / Autumn · Douceur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Douceur</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html" class="login-btn">Log in</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <p class="breadcrumb">Seasons / Spring / Autumn / <span id="crumb">Clothes</span></p>
+    <h1 class="page-title">Spring / Autumn · <span id="title-cat">Clothes</span></h1>
+
+    <div class="tabs">
+      <button class="tab active" data-cat="Clothes">Clothes</button>
+      <button class="tab" data-cat="Accessories">Accessories</button>
+      <button class="tab" data-cat="Home wear">Home wear</button>
+    </div>
+
+    <div class="products" id="products"></div>
+  </main>
+
+  <footer>
+    <span>Douceur · softness, by season</span>
+    <span>Home · Shop · About · Cart · Log in</span>
+  </footer>
+
+  <script src="cart-helper.js"></script>
+  <script src="spring-autumn.js"></script>
+</body>
+</html>
