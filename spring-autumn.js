@@ -76,3 +76,5 @@ document.getElementById("products").addEventListener("click", e => {
 });
 
 showProducts();
+
+localStorage.setItem("season", "springautumn");
