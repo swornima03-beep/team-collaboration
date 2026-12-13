@@ -56,3 +56,7 @@ document.querySelector(".checkout-btn").addEventListener("click", () => {
 });
 
 showCart();
+
+
+const lastSeason = localStorage.getItem("season");
+document.querySelector(".continue").href = lastSeason ? lastSeason + ".html" : "season.html";
