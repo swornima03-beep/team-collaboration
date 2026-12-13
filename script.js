@@ -90,27 +90,14 @@ function updateCartBadge() {
   });
 }
 
-function addToCart(button) {
+function addFromCard(button) {
   const card = button.closest(".product");
   const name = card.querySelector("h3").textContent.trim();
   const price = parseInt(card.querySelector("p").textContent.replace(/\D/g, ""), 10);
   const photo = card.querySelector(".product-photo img");
-  const cart = getCart();
-
-  if (countItems(cart) >= MAX_ITEMS) {
-    showToast("Your cart is full. You can only have " + MAX_ITEMS + " items.");
-    return;
-  }
-  const existing = cart.find((item) => item.name === name);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ name, price, label: labelFor(name), img: photo ? photo.getAttribute("src") : "", qty: 1 });
-  }
-  saveCart(cart);
+  const [season, category = "Item"] = labelFor(name).split(" · ");
+  addToCart({ id: name, name, price, category, image: photo ? photo.getAttribute("src") : "" }, season);
   updateCartBadge();
-  button.textContent = "Added \u2713";
-  setTimeout(() => { button.textContent = "Add to cart"; }, 1200);
 }
 
 // ---------- Login (demo only: any email and password works) ----------
@@ -171,7 +158,7 @@ document.querySelectorAll("[data-requires-login]").forEach((el) => {
       localStorage.setItem("afterLogin", el.getAttribute("href") || "index.html#featured");
       location.href = "login.html";
     } else if (el.hasAttribute("data-cart")) {
-      addToCart(el);
+      addFromCard(el);
     }
   });
 });
