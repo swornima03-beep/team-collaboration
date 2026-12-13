@@ -92,7 +92,33 @@ function updateCartBadge() {
     badge.textContent = total;
   });
 }
+function addToCart(item, season) {
+  const cart = getCart();
+  const itemId = item.id || `${item.name}-${season || ""}`;
+  const existing = cart.find((entry) => entry.id === itemId);
 
+  if (existing) {
+    existing.qty = (existing.qty || 1) + 1;
+  } else {
+    cart.push({
+      id: itemId,
+      name: item.name,
+      price: item.price || 0,
+      category: item.category || "Item",
+      image: item.image || "",
+      season: season || "",
+      qty: 1
+    });
+  }
+
+  try {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  } catch (e) {}
+
+  if (typeof showToast === "function") {
+    showToast(`${item.name} added to cart`);
+  }
+}
 function addFromCard(button) {
   const card = button.closest(".product");
   const name = card.querySelector("h3").textContent.trim();
