@@ -70,6 +70,15 @@ function showToast(message) {
 }
 
 // Small number next to "Cart" in the top bar.
+function getCart() {
+  try {
+    const raw = localStorage.getItem("cart");
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
 function updateCartBadge() {
   const total = countItems(getCart());
   document.querySelectorAll('.nav nav a[href="cart.html"]').forEach((link) => {
