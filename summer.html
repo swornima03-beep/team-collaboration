@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summer · Douceur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="season-page" data-season="summer" data-protected>
+  <header class="nav">
+    <a class="logo" href="index.html">Douceur</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="season.html">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="#">Cart</a>
+      <a class="btn" href="login.html" data-login>Log in</a>
+    </nav>
+  </header>
+
+  <main class="categories-page listing">
+    <p class="breadcrumb"><a href="season.html">Seasons</a> / <a href="summer.html">Summer</a> / <span id="crumb-category">Clothes</span></p>
+    <h1 id="category-title" data-season-name="Summer">Summer · Clothes</h1>
+
+    <div class="pills">
+      <button class="pill" data-target="clothes" aria-pressed="true">Clothes</button>
+      <button class="pill" data-target="accessories" aria-pressed="false">Accessories</button>
+      <button class="pill" data-target="homewear" aria-pressed="false">Home wear</button>
+    </div>
+
+      <div class="products product-group" id="clothes">
+        <article class="product">
+          <div class="product-photo"><img src="Images/linenbuttonshirt.jpg" alt="Linen Button Shirt"></div>
+          <h3>Linen Button Shirt</h3>
+          <p>Rs. 3,900</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Flowy Sundress]</div>
+          <h3>Flowy Sundress</h3>
+          <p>Rs. 4,900</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Cotton Shorts]</div>
+          <h3>Cotton Shorts</h3>
+          <p>Rs. 3,100</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Sleeveless Cotton Top]</div>
+          <h3>Sleeveless Cotton Top</h3>
+          <p>Rs. 2,500</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+      </div>
+      <div class="products product-group" id="accessories" hidden>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Straw Hat]</div>
+          <h3>Straw Hat</h3>
+          <p>Rs. 1,800</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Sunglasses]</div>
+          <h3>Sunglasses</h3>
+          <p>Rs. 2,200</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Woven Sandals]</div>
+          <h3>Woven Sandals</h3>
+          <p>Rs. 3,500</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Beach Bag]</div>
+          <h3>Beach Bag</h3>
+          <p>Rs. 2,900</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+      </div>
+      <div class="products product-group" id="homewear" hidden>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Cotton Bedsheet Set]</div>
+          <h3>Cotton Bedsheet Set</h3>
+          <p>Rs. 5,200</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Linen Curtains]</div>
+          <h3>Linen Curtains</h3>
+          <p>Rs. 4,600</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Striped Beach Towel]</div>
+          <h3>Striped Beach Towel</h3>
+          <p>Rs. 1,900</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Glass Pitcher]</div>
+          <h3>Glass Pitcher</h3>
+          <p>Rs. 1,500</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+      </div>
+  </main>
+
+  <footer class="footer">
+    <span>Douceur · softness, by season</span>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="season.html">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="#">Cart</a>
+      <a href="login.html" data-login>Log in</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

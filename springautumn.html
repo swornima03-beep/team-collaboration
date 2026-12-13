@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spring / Autumn · Douceur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="season-page" data-season="springautumn" data-protected>
+  <header class="nav">
+    <a class="logo" href="index.html">Douceur</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="season.html">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="#">Cart</a>
+      <a class="btn" href="login.html" data-login>Log in</a>
+    </nav>
+  </header>
+
+  <main class="categories-page listing">
+    <p class="breadcrumb"><a href="season.html">Seasons</a> / <a href="springautumn.html">Spring</a> / <a href="springautumn.html">Autumn</a> / <span id="crumb-category">Clothes</span></p>
+    <h1 id="category-title" data-season-name="Spring / Autumn">Spring / Autumn · Clothes</h1>
+
+    <div class="pills">
+      <button class="pill" data-target="clothes" aria-pressed="true">Clothes</button>
+      <button class="pill" data-target="accessories" aria-pressed="false">Accessories</button>
+      <button class="pill" data-target="homewear" aria-pressed="false">Home wear</button>
+    </div>
+
+      <div class="products product-group" id="clothes">
+        <article class="product">
+          <div class="product-photo"><img src="Images/beigecardigan.jpg" alt="Beige Cardigan"></div>
+          <h3>Beige Cardigan</h3>
+          <p>Rs. 5,300</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Light Trench Coat]</div>
+          <h3>Light Trench Coat</h3>
+          <p>Rs. 9,000</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Sage Overshirt]</div>
+          <h3>Sage Overshirt</h3>
+          <p>Rs. 5,900</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Striped Long-Sleeve Tee]</div>
+          <h3>Striped Long-Sleeve Tee</h3>
+          <p>Rs. 3,400</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+      </div>
+      <div class="products product-group" id="accessories" hidden>
+        <article class="product">
+          <div class="product-photo"><img src="Images/totebag.jpg" alt="Canvas Tote Bag"></div>
+          <h3>Canvas Tote Bag</h3>
+          <p>Rs. 2,200</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Silk Scarf]</div>
+          <h3>Silk Scarf</h3>
+          <p>Rs. 2,800</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Bucket Hat]</div>
+          <h3>Bucket Hat</h3>
+          <p>Rs. 1,600</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Leather Belt]</div>
+          <h3>Leather Belt</h3>
+          <p>Rs. 2,500</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+      </div>
+      <div class="products product-group" id="homewear" hidden>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Linen Throw]</div>
+          <h3>Linen Throw</h3>
+          <p>Rs. 4,200</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Cotton Cushion Cover]</div>
+          <h3>Cotton Cushion Cover</h3>
+          <p>Rs. 1,700</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Ceramic Vase]</div>
+          <h3>Ceramic Vase</h3>
+          <p>Rs. 2,300</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+        <article class="product">
+          <div class="product-photo">[PHOTO: Linen Napkin Set]</div>
+          <h3>Linen Napkin Set</h3>
+          <p>Rs. 1,400</p>
+          <button class="btn" data-requires-login data-cart>Add to cart</button>
+        </article>
+      </div>
+  </main>
+
+  <footer class="footer">
+    <span>Douceur · softness, by season</span>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="season.html">Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="#">Cart</a>
+      <a href="login.html" data-login>Log in</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
