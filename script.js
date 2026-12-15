@@ -55,30 +55,6 @@ const labelFor = (name) => {
   return product ? product.label : "Featured";
 };
 
-function showToast(message) {
-  let toast = document.getElementById("toast");
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.id = "toast";
-    toast.setAttribute("role", "status");
-    document.body.append(toast);
-  }
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
-}
-
-// Small number next to "Cart" in the top bar.
-function getCart() {
-  try {
-    const raw = localStorage.getItem("cart");
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e) {
-    return [];
-  }
-}
 function updateCartBadge() {
   const total = countItems(getCart());
   document.querySelectorAll('.nav nav a[href="cart.html"]').forEach((link) => {
@@ -92,33 +68,7 @@ function updateCartBadge() {
     badge.textContent = total;
   });
 }
-function addToCart(item, season) {
-  const cart = getCart();
-  const itemId = item.id || `${item.name}-${season || ""}`;
-  const existing = cart.find((entry) => entry.id === itemId);
 
-  if (existing) {
-    existing.qty = (existing.qty || 1) + 1;
-  } else {
-    cart.push({
-      id: itemId,
-      name: item.name,
-      price: item.price || 0,
-      category: item.category || "Item",
-      image: item.image || "",
-      season: season || "",
-      qty: 1
-    });
-  }
-
-  try {
-    localStorage.setItem("cart", JSON.stringify(cart));
-  } catch (e) {}
-
-  if (typeof showToast === "function") {
-    showToast(`${item.name} added to cart`);
-  }
-}
 function addFromCard(button) {
   const card = button.closest(".product");
   const name = card.querySelector("h3").textContent.trim();
