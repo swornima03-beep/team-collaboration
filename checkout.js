@@ -48,6 +48,22 @@ if (cart.length === 0) {
       " will be delivered to " + document.getElementById("address").value + ", " +
       document.getElementById("city").value + ". Payment: " + payment + ".";
 
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push({
+      no: orderNo,
+      email: loggedIn.email || document.getElementById("email").value,
+      name: document.getElementById("name").value,
+      phone: document.getElementById("phone").value,
+      address: document.getElementById("address").value + ", " + document.getElementById("city").value,
+      payment: payment,
+      total: total,
+      items: cart.map(item => ({ name: item.name, qty: item.qty, price: item.price })),
+      time: new Date().toISOString(),
+      status: "Pending"
+    });
+    localStorage.setItem("orders", JSON.stringify(orders));
+    logActivity("Placed order " + orderNo, loggedIn.email || document.getElementById("email").value);
+
     saveCart([]);
     document.getElementById("checkout-view").hidden = true;
     document.getElementById("done-view").hidden = false;

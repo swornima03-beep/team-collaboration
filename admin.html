@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Douceur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body class="bag-page">
+  <header class="nav">
+    <a class="logo" href="index.html">Douceur</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="season.html" data-requires-login>Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="cart.html">Cart</a>
+      <a class="btn" href="login.html" data-login>Log in</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="breadcrumb">Admin</p>
+    <h1>Admin dashboard</h1>
+    <p class="admin-note">This demo shows activity from this browser only. A real shop would keep it in a database on a server.</p>
+
+    <section class="stats" id="stats"></section>
+
+    <h2>Users</h2>
+    <div class="table-wrap"><table id="users-table"></table></div>
+
+    <h2>Orders</h2>
+    <div class="table-wrap"><table id="orders-table"></table></div>
+
+    <h2>Login activity</h2>
+    <div class="table-wrap"><table id="activity-table"></table></div>
+    <button class="checkout-btn clear-btn" id="clear-log" type="button">Clear activity log</button>
+  </main>
+
+  <footer class="footer">
+    <span>Douceur · softness, by season</span>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="season.html" data-requires-login>Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html" data-login>Log in</a>
+    </nav>
+  </footer>
+
+  <script src="cart-helper.js"></script>
+  <script src="admin.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

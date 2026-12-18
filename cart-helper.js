@@ -1,5 +1,13 @@
 const CART_KEY = "douceurCart";
 
+const ADMIN_EMAIL = "admin@douceur.com";
+
+function logActivity(type, email) {
+  const log = JSON.parse(localStorage.getItem("activityLog")) || [];
+  log.push({ type, email, time: new Date().toISOString() });
+  localStorage.setItem("activityLog", JSON.stringify(log));
+}
+
 function requireLogin() {
   if (localStorage.getItem("user")) return true;
   localStorage.setItem("afterLogin", location.pathname.split("/").pop() || "index.html");

@@ -99,6 +99,7 @@ if (user) {
     logout.className = "logout";
     logout.textContent = "Log out";
     logout.addEventListener("click", () => {
+      logActivity("Logged out", user.email);
       localStorage.removeItem("user");
       location.href = "index.html";
     });
@@ -113,6 +114,17 @@ document.querySelectorAll(".nav nav a, .footer nav a").forEach((link) => {
     link.setAttribute("href", "cart.html");
   }
 });
+
+// Admins get an extra "Admin" link in the top bar and footer.
+if (user && user.role === "admin") {
+  document.querySelectorAll(".nav nav, .footer nav").forEach((menu) => {
+    const link = document.createElement("a");
+    link.href = "admin.html";
+    link.textContent = "Admin";
+    const cartLink = Array.from(menu.querySelectorAll("a")).find((a) => a.textContent.trim() === "Cart");
+    menu.insertBefore(link, cartLink || null);
+  });
+}
 
 updateCartBadge();
 
@@ -169,13 +181,17 @@ if (loginForm) {
       if (accounts[email]) { error.textContent = "This email already has an account. Log in instead."; return; }
       accounts[email] = passHash;
       localStorage.setItem("accounts", JSON.stringify(accounts));
+      logActivity("Signed up", email);
     } else if (accounts[email] !== passHash) {
+      logActivity("Failed login", email);
       error.textContent = "Wrong email or password.";
       return;
     }
 
-    localStorage.setItem("user", JSON.stringify({ email, name: email.split("@")[0] }));
-    const next = localStorage.getItem("afterLogin") || "index.html";
+    const role = email === ADMIN_EMAIL ? "admin" : "user";
+    localStorage.setItem("user", JSON.stringify({ email, name: email.split("@")[0], role }));
+    logActivity("Logged in", email);
+    const next = localStorage.getItem("afterLogin") || (role === "admin" ? "admin.html" : "index.html");
     localStorage.removeItem("afterLogin");
     location.href = next;
   });
