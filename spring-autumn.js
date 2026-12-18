@@ -2,7 +2,7 @@ const products = [
   { id: "sa-1",  name: "Beige Cardigan",          price: 5300, category: "Clothes", images: ["Images/beige-cardigan-1.jpg", "Images/beige-cardigan-2.jpg"] },
   { id: "sa-2",  name: "Light Trench Coat",       price: 9000, category: "Clothes", images: ["Images/light-trench-coat-1.jpg"] },
   { id: "sa-3",  name: "Sage Overshirt",          price: 5900, category: "Clothes", images: ["Images/sage-overshirt-1.jpg"] },
-  { id: "sa-4",  name: "Striped Long-Sleeve Tee", price: 3400, category: "Clothes", images: ["Images/striped-tee-1.jpg", "images/striped-tee-2.jpg"] },
+  { id: "sa-4",  name: "Striped Long-Sleeve Tee", price: 3400, category: "Clothes", images: ["Images/striped-tee-1.jpg", "Images/striped-tee-2.jpg"] },
   { id: "sa-5",  name: "Corduroy Trousers",       price: 4800, category: "Clothes", images: ["Images/corduroy-trousers-1.jpg"] },
   { id: "sa-6",  name: "Denim Jacket",            price: 7200, category: "Clothes", images: ["Images/denim-jacket-1.jpg"] },
   { id: "sa-7",  name: "Knit Vest",               price: 3900, category: "Clothes", images: ["Images/knit-vest-1.jpg"] },
