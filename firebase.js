@@ -5,10 +5,14 @@ import { getFirestore, doc, setDoc, getDoc, addDoc, collection,
          serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const app = initializeApp({
-  apiKey: "PASTE_HERE",
-  authDomain: "PASTE_HERE",
-  projectId: "PASTE_HERE",
-  appId: "PASTE_HERE"
+ apiKey: "AIzaSyC8i0Qvq_3f94rjUIeybZifxYFN5TGCRHw",
+  authDomain: "douceur-c9902.firebaseapp.com",
+  projectId: "douceur-c9902",
+  storageBucket: "douceur-c9902.firebasestorage.app",
+  messagingSenderId: "394302278794",
+  appId: "1:394302278794:web:f6d60dd4ec6829ced67173",
+  measurementId: "G-NY68SFSY1G"
+
 });
 
 export const auth = getAuth(app);
