@@ -33,14 +33,14 @@ function showProducts() {
         <button class="arrow next" aria-label="Next picture">&#8250;</button>
         <div class="dots">${p.images.map((_, i) => `<span class="dot${i === 0 ? " on" : ""}"></span>`).join("")}</div>` : "";
     box.innerHTML += `
-      <div class="card" data-id="${p.id}" data-index="0">
-        <div class="photo">
+      <article class="product" data-id="${p.id}" data-index="0">
+        <div class="product-photo">
           <img src="${p.images[0]}" alt="${p.name}">${arrows}
         </div>
         <h3>${p.name}</h3>
-        <p class="price">${formatPrice(p.price)}</p>
-        <button class="add-btn" data-id="${p.id}">Add to cart</button>
-      </div>`;
+        <p>${formatPrice(p.price)}</p>
+        <button class="btn add-btn" data-id="${p.id}">Add to cart</button>
+      </article>`;
   });
   document.getElementById("crumb").textContent = currentCategory;
   document.getElementById("title-cat").textContent = currentCategory;
@@ -63,16 +63,15 @@ function addProduct(id) {
 
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => {
-    document.querySelector(".tab.active").classList.remove("active");
-    tab.classList.add("active");
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(t === tab)));
     currentCategory = tab.dataset.cat;
     showProducts();
   });
 });
 document.getElementById("products").addEventListener("click", e => {
   if (e.target.classList.contains("add-btn")) addProduct(e.target.dataset.id);
-  if (e.target.classList.contains("prev")) moveSlide(e.target.closest(".card"), -1);
-  if (e.target.classList.contains("next")) moveSlide(e.target.closest(".card"), 1);
+  if (e.target.classList.contains("prev")) moveSlide(e.target.closest(".product"), -1);
+  if (e.target.classList.contains("next")) moveSlide(e.target.closest(".product"), 1);
 });
 
 showProducts();

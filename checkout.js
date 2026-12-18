@@ -1,3 +1,4 @@
+requireLogin();
 const cart = getCart();
 
 function formatPrice(n) {
@@ -32,6 +33,9 @@ if (cart.length === 0) {
     '<h1 class="cart-title">Checkout</h1><p class="empty-msg">Your cart is empty. <a href="shop.html" style="text-decoration:underline">Start shopping</a></p>';
 } else {
   const total = showSummary();
+
+  const loggedIn = JSON.parse(localStorage.getItem("user")) || {};
+  if (loggedIn.email) document.getElementById("email").value = loggedIn.email;
 
   document.getElementById("checkout-form").addEventListener("submit", e => {
     e.preventDefault();

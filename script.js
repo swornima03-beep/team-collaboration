@@ -29,9 +29,9 @@ const seasonPages = {
     homewear: ["Home wear", [["Fleece Blanket", "Rs. 4,500"], ["Wool Cushion Cover", "Rs. 1,800"], ["Ceramic Mug Set", "Rs. 2,600"], ["Scented Candle", "Rs. 1,200"]]],
   } },
   springautumn: { label: "Spring / Autumn", page: "springautumn.html", groups: {
-    clothes: ["Clothes", [["Beige Cardigan", "Rs. 5,300"], ["Light Trench Coat", "Rs. 9,000"], ["Sage Overshirt", "Rs. 5,900"], ["Striped Long-Sleeve Tee", "Rs. 3,400"]]],
-    accessories: ["Accessories", [["Canvas Tote Bag", "Rs. 2,200"], ["Silk Scarf", "Rs. 2,800"], ["Bucket Hat", "Rs. 1,600"], ["Leather Belt", "Rs. 2,500"]]],
-    homewear: ["Home wear", [["Linen Throw", "Rs. 4,200"], ["Cotton Cushion Cover", "Rs. 1,700"], ["Ceramic Vase", "Rs. 2,300"], ["Linen Napkin Set", "Rs. 1,400"]]],
+    clothes: ["Clothes", [["Beige Cardigan", "Rs. 5,300"], ["Light Trench Coat", "Rs. 9,000"], ["Sage Overshirt", "Rs. 5,900"], ["Striped Long-Sleeve Tee", "Rs. 3,400"], ["Corduroy Trousers", "Rs. 4,800"], ["Denim Jacket", "Rs. 7,200"], ["Knit Vest", "Rs. 3,900"], ["Cotton Midi Skirt", "Rs. 3,600"]]],
+    accessories: ["Accessories", [["Canvas Tote Bag", "Rs. 2,200"], ["Wool Scarf", "Rs. 1,800"], ["Bucket Hat", "Rs. 1,500"], ["Leather Belt", "Rs. 2,400"]]],
+    homewear: ["Home wear", [["Cotton Pajama Set", "Rs. 4,200"], ["Plush Throw Blanket", "Rs. 3,500"], ["Fuzzy Lounge Set", "Rs. 4,800"], ["Waffle Bathrobe", "Rs. 3,800"]]],
   } },
 };
 
@@ -79,7 +79,7 @@ function addFromCard(button) {
   updateCartBadge();
 }
 
-// ---------- Login (demo only: any email and password works) ----------
+// ---------- Login ----------
 let user = null;
 try { user = JSON.parse(localStorage.getItem("user")); } catch (e) {}
 
@@ -142,23 +142,52 @@ document.querySelectorAll("[data-requires-login]").forEach((el) => {
   });
 });
 
-// Login form
+// Login form: you can only log in with the email and password you created
 const loginForm = document.getElementById("login-form");
 if (loginForm) {
-  if (user) location.href = "index.html"; // already logged in
-  loginForm.addEventListener("submit", (event) => {
+  if (user) location.href = "index.html";
+  let creating = false;
+  const error = document.getElementById("login-error");
+  const title = loginForm.querySelector("h1");
+  const button = loginForm.querySelector("button[type=submit]");
+
+  const hash = async (text) => {
+    const bytes = new TextEncoder().encode(text);
+    const buffer = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  };
+
+  loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const email = document.getElementById("login-email").value.trim();
-    const name = email.split("@")[0];
-    localStorage.setItem("user", JSON.stringify({ email, name }));
+    const email = document.getElementById("login-email").value.trim().toLowerCase();
+    const password = document.getElementById("login-password").value;
+    const accounts = JSON.parse(localStorage.getItem("accounts")) || {};
+    const passHash = await hash(password);
+
+    if (creating) {
+      if (password.length < 8) { error.textContent = "Password must be at least 8 characters."; return; }
+      if (accounts[email]) { error.textContent = "This email already has an account. Log in instead."; return; }
+      accounts[email] = passHash;
+      localStorage.setItem("accounts", JSON.stringify(accounts));
+    } else if (accounts[email] !== passHash) {
+      error.textContent = "Wrong email or password.";
+      return;
+    }
+
+    localStorage.setItem("user", JSON.stringify({ email, name: email.split("@")[0] }));
     const next = localStorage.getItem("afterLogin") || "index.html";
     localStorage.removeItem("afterLogin");
     location.href = next;
   });
+
   document.getElementById("create-account").addEventListener("click", (event) => {
     event.preventDefault();
-    document.getElementById("login-note").textContent =
-      "This is a demo: log in with any email and password.";
+    creating = !creating;
+    title.textContent = creating ? "Create account" : "Log in";
+    button.textContent = creating ? "Create account" : "Log in";
+    document.getElementById("note-text").textContent = creating ? "Already have an account?" : "New here?";
+    event.target.textContent = creating ? "Log in" : "Create an account";
+    error.textContent = "";
   });
 }
 

@@ -1,3 +1,4 @@
+requireLogin();
 let cart = getCart();
 
 function formatPrice(n) {

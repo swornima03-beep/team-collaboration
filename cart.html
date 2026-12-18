@@ -4,18 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your cart · Douceur</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="style3.css">
 </head>
-<body class="cart-page">
-  <header>
-    <a href="index.html" class="logo">Douceur</a>
+<body class="bag-page" data-protected>
+  <header class="nav">
+    <a class="logo" href="index.html">Douceur</a>
     <nav>
       <a href="index.html">Home</a>
-      <a href="season.html">Shop</a>
+      <a href="season.html" data-requires-login>Shop</a>
       <a href="index.html#about">About</a>
       <a href="cart.html">Cart</a>
-      <a href="login.html" class="login-btn">Log in</a>
+      <a class="btn" href="login.html" data-login>Log in</a>
     </nav>
   </header>
 
@@ -34,12 +37,19 @@
     </div>
   </main>
 
-  <footer>
+  <footer class="footer">
     <span>Douceur · softness, by season</span>
-    <span>Home · Shop · About · Cart · Log in</span>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="season.html" data-requires-login>Shop</a>
+      <a href="index.html#about">About</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html" data-login>Log in</a>
+    </nav>
   </footer>
 
   <script src="cart-helper.js"></script>
   <script src="cart.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

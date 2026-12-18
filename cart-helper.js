@@ -1,5 +1,12 @@
 const CART_KEY = "douceurCart";
 
+function requireLogin() {
+  if (localStorage.getItem("user")) return true;
+  localStorage.setItem("afterLogin", location.pathname.split("/").pop() || "index.html");
+  location.href = "login.html";
+  return false;
+}
+
 function getCart() {
   return JSON.parse(localStorage.getItem(CART_KEY)) || [];
 }
@@ -9,6 +16,7 @@ function saveCart(cart) {
 }
 
 function addToCart(product, season) {
+  if (!requireLogin()) return;
   const cart = getCart();
   const existing = cart.find(item => item.id === product.id);
   if (existing) {

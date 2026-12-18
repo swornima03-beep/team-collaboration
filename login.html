@@ -16,7 +16,7 @@
       <a href="index.html">Home</a>
       <a href="season.html" data-requires-login>Shop</a>
       <a href="index.html#about">About</a>
-      <a href="#">Cart</a>
+      <a href="cart.html">Cart</a>
       <a class="btn" href="login.html" data-login>Log in</a>
     </nav>
   </header>
@@ -32,8 +32,9 @@
       <label for="login-password">Password</label>
       <input id="login-password" type="password" placeholder="Password" required>
 
+      <p class="login-error" id="login-error" role="alert"></p>
       <button class="btn" type="submit">Log in</button>
-      <p class="login-note" id="login-note" role="status">New here? <a href="#" id="create-account">Create an account</a></p>
+      <p class="login-note" id="login-note"><span id="note-text">New here?</span> <a href="#" id="create-account">Create an account</a></p>
     </form>
   </main>
 
@@ -43,7 +44,7 @@
       <a href="index.html">Home</a>
       <a href="season.html" data-requires-login>Shop</a>
       <a href="index.html#about">About</a>
-      <a href="#">Cart</a>
+      <a href="cart.html">Cart</a>
       <a href="login.html" data-login>Log in</a>
     </nav>
   </footer>
