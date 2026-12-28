@@ -1,3 +1,6 @@
+import { auth, onAuthStateChanged, signUp, logIn, logOut, getRole, logActivity,
+         loadCloudCart, saveCloudCart } from "./firebase.js";
+
 // ---------- Season colors ----------
 // A page can fix its own season (like summer.html); otherwise use the saved one.
 const saved = localStorage.getItem("season");
@@ -79,33 +82,95 @@ function addFromCard(button) {
   updateCartBadge();
 }
 
-// ---------- Login ----------
+// ---------- Login (Firebase Authentication) ----------
+// The account lives on Firebase, so it works in any browser. Firebase also remembers
+// who is logged in on this browser, and tells us through onAuthStateChanged.
 let user = null;
-try { user = JSON.parse(localStorage.getItem("user")); } catch (e) {}
+let pageReady = false;
 
-// When logged in: Log in button in the nav becomes the profile, footer link is hidden.
-if (user) {
-  document.querySelectorAll("[data-login]").forEach((link) => {
-    if (!link.classList.contains("btn")) { link.remove(); return; }
-    const profile = document.createElement("div");
-    profile.className = "profile";
-    const avatar = document.createElement("span");
-    avatar.className = "avatar";
-    avatar.textContent = user.name.charAt(0);
-    const name = document.createElement("span");
-    name.className = "profile-name";
-    name.textContent = user.name;
-    const logout = document.createElement("button");
-    logout.className = "logout";
-    logout.textContent = "Log out";
-    logout.addEventListener("click", () => {
-      logActivity("Logged out", user.email);
-      localStorage.removeItem("user");
-      location.href = "index.html";
+// Used by saveCart() in cart-helper.js. A failed save never breaks the page.
+window.cloudSaveCart = (items) => {
+  saveCloudCart(items).catch((e) => console.warn("Could not save cart online:", e.code || e));
+};
+
+// On every page load for a logged-in user: the cart saved on Firebase replaces this browser's copy.
+// If Firebase has no cart for them yet, the cart already in this browser is uploaded instead.
+async function syncCart() {
+  try {
+    const cloud = await loadCloudCart();
+    if (cloud) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cloud));
+    } else if (getCart().length) {
+      await saveCloudCart(getCart());
+    }
+  } catch (e) {
+    console.warn("Could not load cart from Firebase, using this browser's copy:", e.code || e);
+  }
+  updateCartBadge();
+}
+
+onAuthStateChanged(auth, async (fbUser) => {
+  user = fbUser
+    ? { email: fbUser.email, name: fbUser.email.split("@")[0], role: await getRole(fbUser.uid) }
+    : null;
+  window.currentUser = user;
+  if (!pageReady) {      // set the page up once, the first time we know who is (not) logged in
+    pageReady = true;
+    if (fbUser) await syncCart();   // get the saved cart BEFORE pages such as cart.html read it
+    setupPage();
+    window.resolveAuth(user);
+  }
+});
+
+function setupPage() {
+  // When logged in: Log in button in the nav becomes the profile, footer link is hidden.
+  if (user) {
+    document.querySelectorAll("[data-login]").forEach((link) => {
+      if (!link.classList.contains("btn")) { link.remove(); return; }
+      const profile = document.createElement("div");
+      profile.className = "profile";
+      const avatar = document.createElement("span");
+      avatar.className = "avatar";
+      avatar.textContent = user.name.charAt(0);
+      const name = document.createElement("span");
+      name.className = "profile-name";
+      name.textContent = user.name;
+      const logout = document.createElement("button");
+      logout.className = "logout";
+      logout.textContent = "Log out";
+      logout.addEventListener("click", async () => {
+        await logActivity("Logged out", user.email);
+        localStorage.removeItem(CART_KEY);   // the next person on this browser should not see this cart
+        await logOut();
+        location.href = "index.html";
+      });
+      profile.append(avatar, name, logout);
+      link.replaceWith(profile);
     });
-    profile.append(avatar, name, logout);
-    link.replaceWith(profile);
-  });
+
+    // Admins get an extra "Admin" link in the top bar and footer.
+    if (user.role === "admin") {
+      document.querySelectorAll(".nav nav, .footer nav").forEach((menu) => {
+        const link = document.createElement("a");
+        link.href = "admin.html";
+        link.textContent = "Admin";
+        const cartLink = Array.from(menu.querySelectorAll("a")).find((a) => a.textContent.trim() === "Cart");
+        menu.insertBefore(link, cartLink || null);
+      });
+    }
+  }
+
+  // The search box goes before the profile / log in button, so it is built after them.
+  buildSearch();
+
+  // Pages marked data-protected (like season.html) need a login.
+  if (document.body.hasAttribute("data-protected") && !user) {
+    localStorage.setItem("afterLogin", location.pathname.split("/").pop() || "index.html");
+    location.href = "login.html";
+  }
+
+  // Already logged in? No need to see the login page.
+  if (user && document.getElementById("login-form")) location.href = "index.html";
 }
 
 // Make every "Cart" link in the top bar and footer open cart.html.
@@ -115,24 +180,7 @@ document.querySelectorAll(".nav nav a, .footer nav a").forEach((link) => {
   }
 });
 
-// Admins get an extra "Admin" link in the top bar and footer.
-if (user && user.role === "admin") {
-  document.querySelectorAll(".nav nav, .footer nav").forEach((menu) => {
-    const link = document.createElement("a");
-    link.href = "admin.html";
-    link.textContent = "Admin";
-    const cartLink = Array.from(menu.querySelectorAll("a")).find((a) => a.textContent.trim() === "Cart");
-    menu.insertBefore(link, cartLink || null);
-  });
-}
-
 updateCartBadge();
-
-// Pages marked data-protected (like season.html) need a login.
-if (document.body.hasAttribute("data-protected") && !user) {
-  localStorage.setItem("afterLogin", location.pathname.split("/").pop() || "index.html");
-  location.href = "login.html";
-}
 
 // Choosing a season on season.html saves it, then the link opens the next page.
 document.querySelectorAll(".enter").forEach((link) => {
@@ -154,46 +202,55 @@ document.querySelectorAll("[data-requires-login]").forEach((el) => {
   });
 });
 
-// Login form: you can only log in with the email and password you created
+// Turns Firebase error codes into messages people can understand.
+function loginMessage(error) {
+  const messages = {
+    "auth/invalid-credential": "Wrong email or password.",
+    "auth/invalid-login-credentials": "Wrong email or password.",
+    "auth/wrong-password": "Wrong email or password.",
+    "auth/user-not-found": "Wrong email or password.",
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/email-already-in-use": "This email already has an account. Log in instead.",
+    "auth/weak-password": "Password must be at least 8 characters.",
+    "auth/too-many-requests": "Too many attempts. Please wait a moment and try again.",
+    "auth/network-request-failed": "No connection. Check your internet and try again.",
+    "auth/operation-not-allowed": "Email/Password login is not turned on in the Firebase console yet.",
+  };
+  return messages[error.code] || "Something went wrong. Please try again.";
+}
+
+// Login form
 const loginForm = document.getElementById("login-form");
 if (loginForm) {
-  if (user) location.href = "index.html";
   let creating = false;
   const error = document.getElementById("login-error");
   const title = loginForm.querySelector("h1");
   const button = loginForm.querySelector("button[type=submit]");
 
-  const hash = async (text) => {
-    const bytes = new TextEncoder().encode(text);
-    const buffer = await crypto.subtle.digest("SHA-256", bytes);
-    return Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
-  };
-
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    error.textContent = "";
     const email = document.getElementById("login-email").value.trim().toLowerCase();
     const password = document.getElementById("login-password").value;
-    const accounts = JSON.parse(localStorage.getItem("accounts")) || {};
-    const passHash = await hash(password);
 
-    if (creating) {
-      if (password.length < 8) { error.textContent = "Password must be at least 8 characters."; return; }
-      if (accounts[email]) { error.textContent = "This email already has an account. Log in instead."; return; }
-      accounts[email] = passHash;
-      localStorage.setItem("accounts", JSON.stringify(accounts));
-      logActivity("Signed up", email);
-    } else if (accounts[email] !== passHash) {
-      logActivity("Failed login", email);
-      error.textContent = "Wrong email or password.";
+    if (creating && password.length < 8) {
+      error.textContent = "Password must be at least 8 characters.";
       return;
     }
 
-    const role = email === ADMIN_EMAIL ? "admin" : "user";
-    localStorage.setItem("user", JSON.stringify({ email, name: email.split("@")[0], role }));
-    logActivity("Logged in", email);
-    const next = localStorage.getItem("afterLogin") || (role === "admin" ? "admin.html" : "index.html");
-    localStorage.removeItem("afterLogin");
-    location.href = next;
+    button.disabled = true;
+    try {
+      if (creating) await signUp(email, password);
+      else await logIn(email, password);
+
+      const role = await getRole(auth.currentUser.uid);
+      const next = localStorage.getItem("afterLogin") || (role === "admin" ? "admin.html" : "index.html");
+      localStorage.removeItem("afterLogin");
+      location.href = next;
+    } catch (e) {
+      error.textContent = loginMessage(e);
+      button.disabled = false;
+    }
   });
 
   document.getElementById("create-account").addEventListener("click", (event) => {
@@ -208,6 +265,7 @@ if (loginForm) {
 }
 
 // ---------- Search (adds a magnifier button to the top bar of every page) ----------
+function buildSearch() {
 const topNav = document.querySelector(".nav nav");
 if (topNav) {
   const box = document.createElement("div");
@@ -265,6 +323,8 @@ if (topNav) {
   document.addEventListener("click", (event) => {
     if (!box.contains(event.target)) setOpen(false);
   });
+}
+
 }
 
 // ---------- Category pills (summer, winter and spring / autumn pages) ----------

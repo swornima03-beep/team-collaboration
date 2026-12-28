@@ -1,19 +1,13 @@
-let admin = null;
-try { admin = JSON.parse(localStorage.getItem("user")); } catch (e) {}
-
-if (!admin) {
-  localStorage.setItem("afterLogin", "admin.html");
-  location.href = "login.html";
-} else if (admin.role !== "admin") {
-  location.href = "index.html";
-}
+import { auth, db, onAuthStateChanged, getRole, collection, doc, getDocs, deleteDoc,
+         updateDoc, onSnapshot, query, orderBy, limit } from "./firebase.js";
 
 function formatPrice(n) {
-  return "Rs. " + n.toLocaleString("en-US");
+  return "Rs. " + Number(n || 0).toLocaleString("en-US");
 }
 
-function formatTime(iso) {
-  return iso ? new Date(iso).toLocaleString() : "-";
+// Firestore times are Timestamp objects (or null for a moment right after saving).
+function formatTime(t) {
+  return t && t.toDate ? t.toDate().toLocaleString() : "-";
 }
 
 function fill(tableId, headings, rows, emptyText) {
@@ -42,17 +36,17 @@ function fill(tableId, headings, rows, emptyText) {
   });
 }
 
-function showAdmin() {
-  const accounts = JSON.parse(localStorage.getItem("accounts")) || {};
-  const orders = JSON.parse(localStorage.getItem("orders")) || [];
-  const log = JSON.parse(localStorage.getItem("activityLog")) || [];
-  const emails = Object.keys(accounts);
+// Latest data from Firebase, kept up to date by the listeners below.
+let users = [];
+let orders = [];
+let log = [];
 
-  const revenue = orders.reduce((sum, o) => sum + o.total, 0);
+function showAdmin() {
+  const revenue = orders.reduce((sum, o) => sum + (o.total || 0), 0);
   const loginCount = log.filter((e) => e.type === "Logged in").length;
   const stats = document.getElementById("stats");
   stats.replaceChildren();
-  [["Users", emails.length], ["Orders", orders.length], ["Revenue", formatPrice(revenue)], ["Logins", loginCount]].forEach(([label, value]) => {
+  [["Users", users.length], ["Orders", orders.length], ["Revenue", formatPrice(revenue)], ["Logins", loginCount]].forEach(([label, value]) => {
     const box = document.createElement("div");
     box.className = "stat";
     const num = document.createElement("strong");
@@ -63,22 +57,23 @@ function showAdmin() {
     stats.append(box);
   });
 
+  // log is newest first, so the first match is the latest one
   const lastOf = (type, email) => {
-    const found = log.filter((e) => e.type === type && e.email === email).pop();
+    const found = log.find((e) => e.type === type && e.email === email);
     return found ? formatTime(found.time) : "-";
   };
   fill("users-table", ["Email", "Role", "Signed up", "Last login", "Orders"],
-    emails.map((email) => [
-      email,
-      email === ADMIN_EMAIL ? "Admin" : "User",
-      lastOf("Signed up", email),
-      lastOf("Logged in", email),
-      String(orders.filter((o) => o.email === email).length),
+    users.map((u) => [
+      u.email,
+      u.role === "admin" ? "Admin" : "User",
+      u.createdAt ? formatTime(u.createdAt) : lastOf("Signed up", u.email),
+      lastOf("Logged in", u.email),
+      String(orders.filter((o) => o.uid === u.id).length),
     ]),
     "No users yet.");
 
   fill("orders-table", ["Order", "Customer", "Items", "Total", "Payment", "Status", "Date"],
-    orders.slice().reverse().map((order) => {
+    orders.map((order) => {
       const status = document.createElement("select");
       ["Pending", "Shipped", "Delivered"].forEach((name) => {
         const option = document.createElement("option");
@@ -86,14 +81,18 @@ function showAdmin() {
         option.selected = order.status === name;
         status.append(option);
       });
-      status.addEventListener("change", () => {
-        order.status = status.value;
-        localStorage.setItem("orders", JSON.stringify(orders));
+      status.addEventListener("change", async () => {
+        try {
+          await updateDoc(doc(db, "orders", order.id), { status: status.value });
+        } catch (e) {
+          alert("Could not update the order status.");
+          showAdmin();
+        }
       });
       return [
         order.no,
         order.name + " (" + order.email + "), " + order.phone + ", " + order.address,
-        order.items.map((i) => i.qty + " x " + i.name).join(", "),
+        (order.items || []).map((i) => i.qty + " x " + i.name).join(", "),
         formatPrice(order.total),
         order.payment,
         status,
@@ -103,17 +102,33 @@ function showAdmin() {
     "No orders yet.");
 
   fill("activity-table", ["When", "Who", "What"],
-    log.slice().reverse().slice(0, 100).map((e) => [formatTime(e.time), e.email, e.type]),
+    log.slice(0, 100).map((e) => [formatTime(e.time), e.email, e.type]),
     "No activity yet.");
 }
 
-if (admin && admin.role === "admin") {
-  document.getElementById("clear-log").addEventListener("click", () => {
-    if (confirm("Clear the whole activity log?")) {
-      localStorage.removeItem("activityLog");
-      showAdmin();
-    }
+function startAdmin() {
+  const fromSnap = (snap) => snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  const fail = (e) => console.error("Admin could not load data:", e.code || e);
+
+  onSnapshot(collection(db, "users"), (snap) => { users = fromSnap(snap); showAdmin(); }, fail);
+  onSnapshot(query(collection(db, "orders"), orderBy("time", "desc")), (snap) => { orders = fromSnap(snap); showAdmin(); }, fail);
+  onSnapshot(query(collection(db, "activity"), orderBy("time", "desc"), limit(500)), (snap) => { log = fromSnap(snap); showAdmin(); }, fail);
+
+  document.getElementById("clear-log").addEventListener("click", async () => {
+    if (!confirm("Clear the whole activity log?")) return;
+    const snap = await getDocs(collection(db, "activity"));
+    await Promise.all(snap.docs.map((d) => deleteDoc(d.ref)));
   });
-  window.addEventListener("storage", showAdmin);
-  showAdmin();
 }
+
+// Only admins may see this page. Firestore rules enforce it too, so this is not the only lock.
+onAuthStateChanged(auth, async (fbUser) => {
+  if (!fbUser) {
+    localStorage.setItem("afterLogin", "admin.html");
+    location.href = "login.html";
+  } else if ((await getRole(fbUser.uid)) !== "admin") {
+    location.href = "index.html";
+  } else {
+    startAdmin();
+  }
+});

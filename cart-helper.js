@@ -1,15 +1,12 @@
 const CART_KEY = "douceurCart";
 
-const ADMIN_EMAIL = "admin@douceur.com";
-
-function logActivity(type, email) {
-  const log = JSON.parse(localStorage.getItem("activityLog")) || [];
-  log.push({ type, email, time: new Date().toISOString() });
-  localStorage.setItem("activityLog", JSON.stringify(log));
-}
+// script.js (which talks to Firebase) fills in window.currentUser and then calls window.resolveAuth().
+// Pages that need to know "is someone logged in?" wait for: await authReady
+window.currentUser = null;
+window.authReady = new Promise((resolve) => { window.resolveAuth = resolve; });
 
 function requireLogin() {
-  if (localStorage.getItem("user")) return true;
+  if (window.currentUser) return true;
   localStorage.setItem("afterLogin", location.pathname.split("/").pop() || "index.html");
   location.href = "login.html";
   return false;
@@ -19,8 +16,11 @@ function getCart() {
   return JSON.parse(localStorage.getItem(CART_KEY)) || [];
 }
 
+// The cart is kept in the browser (fast) AND saved to Firebase (so it follows the user to other browsers).
+// script.js provides window.cloudSaveCart once Firebase is ready.
 function saveCart(cart) {
   localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  if (window.cloudSaveCart) window.cloudSaveCart(cart);
 }
 
 function addToCart(product, season) {

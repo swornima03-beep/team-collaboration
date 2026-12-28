@@ -1,5 +1,4 @@
-requireLogin();
-let cart = getCart();
+let cart = [];   // filled in below, once Firebase has told us who is logged in
 
 function formatPrice(n) {
   return "Rs. " + n.toLocaleString("en-US");
@@ -10,7 +9,7 @@ function showCart() {
   box.innerHTML = "";
 
   if (cart.length === 0) {
-    box.innerHTML = '<p class="empty-msg">Your cart is empty. <a href="shop.html" style="text-decoration:underline">Start shopping</a></p>';
+    box.innerHTML = '<p class="empty-msg">Your cart is empty. <a href="season.html" style="text-decoration:underline">Start shopping</a></p>';
   }
 
   let total = 0;
@@ -56,7 +55,12 @@ document.querySelector(".checkout-btn").addEventListener("click", () => {
   else window.location.href = "checkout.html";
 });
 
-showCart();
+// Wait for login + the saved cart from Firebase, then show it.
+authReady.then(() => {
+  if (!requireLogin()) return;
+  cart = getCart();
+  showCart();
+});
 
 
 const lastSeason = localStorage.getItem("season");

@@ -1,4 +1,8 @@
-requireLogin();
+import { auth, placeOrder, logActivity } from "./firebase.js";
+
+// Wait until Firebase says who is logged in (script.js sets this), then protect the page.
+await authReady;
+if (!requireLogin()) throw new Error("Not logged in");
 const cart = getCart();
 
 function formatPrice(n) {
@@ -30,17 +34,39 @@ function showSummary() {
 
 if (cart.length === 0) {
   document.getElementById("checkout-view").innerHTML =
-    '<h1 class="cart-title">Checkout</h1><p class="empty-msg">Your cart is empty. <a href="shop.html" style="text-decoration:underline">Start shopping</a></p>';
+    '<h1 class="cart-title">Checkout</h1><p class="empty-msg">Your cart is empty. <a href="season.html" style="text-decoration:underline">Start shopping</a></p>';
 } else {
   const total = showSummary();
 
-  const loggedIn = JSON.parse(localStorage.getItem("user")) || {};
+  const loggedIn = { email: auth.currentUser.email };
   if (loggedIn.email) document.getElementById("email").value = loggedIn.email;
 
-  document.getElementById("checkout-form").addEventListener("submit", e => {
+  document.getElementById("checkout-form").addEventListener("submit", async e => {
     e.preventDefault();
+    const submitButton = e.target.querySelector("button[type=submit]");
+    if (submitButton) submitButton.disabled = true;
+
     const orderNo = "DOU-" + Math.floor(100000 + Math.random() * 900000);
     const payment = document.querySelector('input[name="pay"]:checked').value;
+    const email = loggedIn.email || document.getElementById("email").value;
+
+    try {
+      await placeOrder({
+        no: orderNo,
+        email: email,
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value + ", " + document.getElementById("city").value,
+        payment: payment,
+        total: total,
+        items: cart.map(item => ({ name: item.name, qty: item.qty, price: item.price })),
+      });
+    } catch (err) {
+      console.error("Order failed:", err);
+      alert("Sorry, we could not place your order. Please check your connection and try again.");
+      if (submitButton) submitButton.disabled = false;
+      return;
+    }
 
     document.getElementById("order-no").textContent = orderNo;
     document.getElementById("done-text").textContent =
@@ -48,21 +74,7 @@ if (cart.length === 0) {
       " will be delivered to " + document.getElementById("address").value + ", " +
       document.getElementById("city").value + ". Payment: " + payment + ".";
 
-    const orders = JSON.parse(localStorage.getItem("orders")) || [];
-    orders.push({
-      no: orderNo,
-      email: loggedIn.email || document.getElementById("email").value,
-      name: document.getElementById("name").value,
-      phone: document.getElementById("phone").value,
-      address: document.getElementById("address").value + ", " + document.getElementById("city").value,
-      payment: payment,
-      total: total,
-      items: cart.map(item => ({ name: item.name, qty: item.qty, price: item.price })),
-      time: new Date().toISOString(),
-      status: "Pending"
-    });
-    localStorage.setItem("orders", JSON.stringify(orders));
-    logActivity("Placed order " + orderNo, loggedIn.email || document.getElementById("email").value);
+    await logActivity("Placed order " + orderNo, email);
 
     saveCart([]);
     document.getElementById("checkout-view").hidden = true;
